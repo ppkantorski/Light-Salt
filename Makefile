@@ -2,10 +2,10 @@
 # Light Salt, build/light-salt.nso: a kaiHEN plugin that runs inside games and publishes a
 # game's frame rate and drawing resolutions (README.md). Installed in
 # sdmc:/kaihen/plugins/light-salt/, with toolbox.json.
-#   make          build/light-salt.nso
-#   make ounce    the same, laid out as the SD card in out/
-# KAIHEN_LIB: a libkaihen folder (its headers)
-KAIHEN_LIB ?= ../kaihen-pr84-multicore/libkaihen
+#   make          build/light-salt.nso, laid out as the SD card in out/ (Switch 2 only)
+#   make ounce    the same
+#   make clean
+# include/ has the two headers of kaiHEN's libkaihen that it uses.
 DEVKITPRO ?= /opt/devkitpro
 LIBOUNCE ?= $(DEVKITPRO)/libounce
 # The Switch 2 CPU flags (SWITCH2_CPU).
@@ -17,9 +17,11 @@ OUT := build
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIC -ffixed-x18
 CFLAGS := $(ARCH) -std=gnu11 -O2 -Wall -Wextra -Werror -fvisibility=hidden \
     -ffunction-sections -fno-stack-protector -MMD -MP \
-    -D__SWITCH__ -D__SWITCH2__ -I$(LIBOUNCE)/include -I$(KAIHEN_LIB)/include
+    -D__SWITCH__ -D__SWITCH2__ -I$(LIBOUNCE)/include -Iinclude
 
-all: $(OUT)/light-salt.nso
+# (make ounce clean only cleans, as in the other projects)
+all ounce: $(if $(filter clean,$(MAKECMDGOALS)),,install)
+	@:
 
 $(OUT):
 	mkdir -p $@
@@ -38,10 +40,6 @@ $(OUT)/light-salt.elf: $(OUT)/crt0.o $(OUT)/init.o $(OUT)/fps.o $(OUT)/res.o mod
 	    -Wl,-z,text -Wl,--build-id=sha1 -Wl,--hash-style=sysv -Wl,-init=lightSaltInit \
 	    -Wl,-Bsymbolic -Wl,--exclude-libs=ALL \
 	    $(OUT)/crt0.o $(OUT)/init.o $(OUT)/fps.o $(OUT)/res.o -L$(LIBOUNCE)/lib -lounce_core -lc -lgcc -o $@
-
-# (make ounce clean only cleans, as in the other projects)
-ounce: $(if $(filter clean,$(MAKECMDGOALS)),,install)
-	@:
 
 install: $(OUT)/light-salt.nso
 	rm -rf out

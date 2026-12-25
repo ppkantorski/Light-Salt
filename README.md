@@ -103,13 +103,11 @@ The resolution block is `0x80` bytes after the frame rate block, whose `res_offs
 
 - [devkitPro](https://devkitpro.org) with `devkitA64`
 - `libounce`, installed in `$DEVKITPRO/libounce`
-- The `libkaihen` folder from [kaiHEN](https://github.com/ouncebrew/kaihen)
 
 ### 1. Clone
 
 ```sh
 git clone https://github.com/ppkantorski/light-salt.git
-git clone https://github.com/ouncebrew/kaihen.git
 cd light-salt
 ```
 
@@ -117,10 +115,10 @@ cd light-salt
 
 ```sh
 export DEVKITPRO=/opt/devkitpro
-make ounce KAIHEN_LIB=../kaihen/libkaihen
+make -j10
 ```
 
-The output is in `out/`, laid out like the SD card. Copy its contents to the root of your card.
+`make ounce` does the same. The output is in `out/`, laid out like the SD card. Copy its contents to the root of your card.
 
 ---
 
@@ -145,4 +143,4 @@ Copyright © 2026 ouncebrew
 
 Copyright © 2026 ppkantorski
 
-Licensed under the [GPLv2 License](LICENSE).
+Licensed under the [GPLv2 License](LICENSE). The kaiHEN headers in `include/` are under the [ISC License](include/LICENSE).
