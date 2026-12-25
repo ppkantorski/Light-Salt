@@ -1,4 +1,4 @@
-# ☆ light salt (kaiHEN 1.0.0+)
+# ☆ Light Salt (kaiHEN 1.0.0+)
 
 [![platform](https://img.shields.io/badge/platform-Switch%202-898c8c?logo=C.svg)](https://gbatemp.net/forums/nintendo-switch.283/?prefix_id=44)
 [![language](https://img.shields.io/badge/language-C-ba1632?logo=C.svg)](https://github.com/topics/c)
@@ -107,8 +107,8 @@ The resolution block is `0x80` bytes after the frame rate block, whose `res_offs
 ### 1. Clone
 
 ```sh
-git clone https://github.com/ppkantorski/light-salt.git
-cd light-salt
+git clone https://github.com/ppkantorski/Light-Salt.git
+cd Light-Salt
 ```
 
 ### 2. Build
